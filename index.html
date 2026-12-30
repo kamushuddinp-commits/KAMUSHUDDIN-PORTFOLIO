@@ -2,65 +2,70 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Primary SEO -->
+    <!-- PRIMARY SEO -->
     <title>Kamushuddin Pathan | AI & Machine Learning Student Portfolio</title>
 
-    <meta name="description"
-          content="Explore the professional portfolio of Kamushuddin Pathan, a B.Tech Artificial Intelligence and Machine Learning student. Discover his skills, projects, education and technology interests.">
+    <meta name="description" content="Explore the professional portfolio of Kamushuddin Pathan, a B.Tech Artificial Intelligence and Machine Learning student. Discover his technical skills, projects, education and technology interests.">
 
     <meta name="author" content="Kamushuddin Pathan">
-
     <meta name="robots" content="index, follow">
-
     <meta name="googlebot" content="index, follow">
 
-    <!-- Canonical URL -->
-    <link rel="canonical"
-          href="https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-
-    <meta property="og:title"
-          content="Kamushuddin Pathan | AI & ML Student">
-
-    <meta property="og:description"
-          content="Explore my portfolio, technical skills, education and projects in technology, AI and machine learning.">
-
-    <meta property="og:url"
-          content="https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/">
-
-    <meta property="og:site_name"
-          content="Kamushuddin Pathan Portfolio">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
-
-    <meta name="twitter:title"
-          content="Kamushuddin Pathan | Portfolio">
-
-    <meta name="twitter:description"
-          content="B.Tech AIML student exploring AI, machine learning and software development.">
-
-    <!-- Browser Theme -->
     <meta name="theme-color" content="#080d19">
 
-    <!-- Stylesheet -->
+    <!-- CANONICAL URL -->
+    <link rel="canonical" href="https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/">
+
+    <!-- OPEN GRAPH: LINKEDIN, WHATSAPP AND SOCIAL SHARING -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kamushuddin Pathan | Professional Portfolio">
+    <meta property="og:description" content="Explore my portfolio, technical skills, education and projects in AI, machine learning and software development.">
+    <meta property="og:url" content="https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/">
+    <meta property="og:site_name" content="Kamushuddin Pathan Portfolio">
+    <meta property="og:image" content="https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/images/kamush.jpg">
+    <meta property="og:image:alt" content="Kamushuddin Pathan - Professional Portfolio">
+
+    <!-- TWITTER / X PREVIEW -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kamushuddin Pathan | Portfolio">
+    <meta name="twitter:description" content="B.Tech AIML student exploring AI, machine learning and software development.">
+    <meta name="twitter:image" content="https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/images/kamush.jpg">
+
+    <!-- STRUCTURED DATA FOR SEARCH ENGINES -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kamushuddin Pathan",
+        "url": "https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/",
+        "image": "https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/images/kamush.jpg",
+        "jobTitle": "B.Tech AI and Machine Learning Student",
+        "email": "kamushuddinp@gmail.com",
+        "sameAs": [
+            "https://github.com/kamushuddinp-commits",
+            "https://www.linkedin.com/in/kamushuddin-pathan-949a47385/"
+        ]
+    }
+    </script>
+
+    <!-- STYLESHEET -->
     <link rel="stylesheet" href="./style.css">
+
 </head>
 
 <body>
 
     <!-- NAVIGATION -->
     <header class="header">
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
 
-            <a href="#home" class="logo">K<span>.</span>P</a>
+            <a href="#home" class="logo" aria-label="Kamushuddin Pathan home">
+                K<span>.</span>P
+            </a>
 
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
@@ -118,7 +123,7 @@
 
                 <div class="social-links">
 
-                    <a href="https://github.com/kamush123"
+                    <a href="https://github.com/kamushuddinp-commits"
                        target="_blank"
                        rel="noopener noreferrer">
                         GitHub
@@ -138,11 +143,14 @@
             <div class="hero-image">
 
                 <div class="profile-circle">
+
                     <img
-    src="./images/kamush.jpg"
-    alt="Kamushuddin Pathan"
-    class="profile-photo"
->
+                        src="./images/kamush.jpg"
+                        alt="Portrait of Kamushuddin Pathan"
+                        class="profile-photo"
+                        fetchpriority="high"
+                    >
+
                 </div>
 
                 <div class="image-caption">
@@ -498,7 +506,7 @@
                         Email Me
                     </a>
 
-                    <a href="https://github.com/kamush123"
+                    <a href="https://github.com/kamushuddinp-commits"
                        target="_blank"
                        rel="noopener noreferrer">
                         GitHub Profile
@@ -529,14 +537,15 @@
         </p>
 
         <p class="copyright">
-            © 2026 Kamushuddin Pathan. All Rights Reserved.
+            © <span id="year">2026</span> Kamushuddin Pathan.
+            All Rights Reserved.
         </p>
 
     </footer>
 
 
     <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+    <script src="./script.js" defer></script>
 
 </body>
 </html>
