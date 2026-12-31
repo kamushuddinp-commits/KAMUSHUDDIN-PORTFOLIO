@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kamushuddinp-commits.github.io/KAMUSH-PORTFOLIO-2026/sitemap.xml
+Sitemap: https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/sitemap.xml
