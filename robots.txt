@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kamushuddinp-commits.github.io/KAMUSH-PORTFOLIO-2026/sitemap.xml
