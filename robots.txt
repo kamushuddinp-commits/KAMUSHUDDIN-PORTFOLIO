@@ -1,5 +1,0 @@
-
-User-agent: *
-Allow: /
-
-Sitemap: https://kamushuddinp-commits.github.io/KAMUSHUDDIN-PORTFOLIO/sitemap.xml
