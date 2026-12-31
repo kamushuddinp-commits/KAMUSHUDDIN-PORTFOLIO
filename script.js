@@ -1,9 +1,19 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =====================================
+    // =========================================
+    // CONFIGURATION
+    // =========================================
+
+    const EMAIL = "kamushuddinp@gmail.com";
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+    // =========================================
     // CURRENT YEAR
-    // =====================================
+    // =========================================
 
     const year = document.getElementById("year");
 
@@ -12,9 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================
+    // =========================================
     // INTRO ANIMATION
-    // =====================================
+    // =========================================
 
     const intro = document.getElementById("introSequence");
 
@@ -23,29 +33,41 @@ document.addEventListener("DOMContentLoaded", () => {
         revealElements();
     }
 
-    if (intro) {
+    if (intro && !prefersReducedMotion) {
+
         document.body.style.overflow = "hidden";
 
         setTimeout(() => {
+
             intro.classList.add("is-hidden");
 
             setTimeout(() => {
+
                 intro.style.display = "none";
                 document.body.style.overflow = "";
+
                 startPortfolio();
+
             }, 1200);
 
         }, 4500);
+
     } else {
+
+        if (intro) {
+            intro.style.display = "none";
+        }
+
         startPortfolio();
     }
 
 
-    // =====================================
+    // =========================================
     // TYPING ANIMATION
-    // =====================================
+    // =========================================
 
     function startTypingEffect() {
+
         const typedText = document.getElementById("typedText");
 
         if (!typedText) return;
@@ -57,48 +79,72 @@ document.addEventListener("DOMContentLoaded", () => {
             "Future Innovator"
         ];
 
+        if (prefersReducedMotion) {
+            typedText.textContent = words[0];
+            return;
+        }
+
         let wordIndex = 0;
         let charIndex = 0;
         let deleting = false;
 
         function type() {
+
             const word = words[wordIndex];
 
-            typedText.textContent = word.substring(
-                0,
-                deleting ? charIndex - 1 : charIndex + 1
-            );
+            if (deleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
 
-            charIndex += deleting ? -1 : 1;
+            typedText.textContent = word.substring(0, charIndex);
+
+            let delay = deleting ? 40 : 85;
 
             if (!deleting && charIndex === word.length) {
-                deleting = true;
-                setTimeout(type, 1500);
-                return;
-            }
 
-            if (deleting && charIndex === 0) {
+                deleting = true;
+                delay = 1500;
+
+            } else if (deleting && charIndex === 0) {
+
                 deleting = false;
                 wordIndex = (wordIndex + 1) % words.length;
+
+                delay = 400;
             }
 
-            setTimeout(type, deleting ? 45 : 85);
+            setTimeout(type, delay);
         }
 
         type();
     }
 
 
-    // =====================================
+    // =========================================
     // MOBILE NAVIGATION
-    // =====================================
+    // =========================================
 
     const menuToggle = document.getElementById("menuToggle");
     const nav = document.getElementById("nav");
 
+    function closeMenu() {
+
+        if (!menuToggle || !nav) return;
+
+        nav.classList.remove("open");
+        menuToggle.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+
     if (menuToggle && nav) {
 
+        menuToggle.setAttribute("aria-expanded", "false");
+
         menuToggle.addEventListener("click", () => {
+
             const isOpen = nav.classList.toggle("open");
 
             menuToggle.classList.toggle("active", isOpen);
@@ -110,44 +156,47 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         nav.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
 
-                nav.classList.remove("open");
-                menuToggle.classList.remove("active");
+            link.addEventListener("click", closeMenu);
 
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-            });
         });
 
         document.addEventListener("click", event => {
+
             if (
                 !nav.contains(event.target) &&
                 !menuToggle.contains(event.target)
             ) {
-                nav.classList.remove("open");
-                menuToggle.classList.remove("active");
+                closeMenu();
+            }
+        });
 
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+
+            if (window.innerWidth > 768) {
+                closeMenu();
             }
         });
     }
 
 
-    // =====================================
+    // =========================================
     // SCROLL REVEAL
-    // =====================================
+    // =========================================
 
     function revealElements() {
 
         const elements = document.querySelectorAll(".reveal");
 
         if (!("IntersectionObserver" in window)) {
+
             elements.forEach(element => {
                 element.classList.add("visible");
             });
@@ -157,15 +206,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const revealObserver = new IntersectionObserver(
             entries => {
+
                 entries.forEach(entry => {
 
                     if (entry.isIntersecting) {
+
                         entry.target.classList.add("visible");
 
                         revealObserver.unobserve(entry.target);
                     }
-
                 });
+
             },
             {
                 threshold: 0.12
@@ -178,9 +229,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================
+    // =========================================
     // ACTIVE NAVIGATION
-    // =====================================
+    // =========================================
 
     const sections = document.querySelectorAll("main section[id]");
     const navLinks = document.querySelectorAll(".nav a");
@@ -192,20 +243,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 entries.forEach(entry => {
 
-                    if (entry.isIntersecting) {
+                    if (!entry.isIntersecting) return;
 
-                        const activeId = entry.target.id;
+                    const activeId = entry.target.id;
 
-                        navLinks.forEach(link => {
+                    navLinks.forEach(link => {
 
-                            const active =
-                                link.getAttribute("href") === `#${activeId}`;
+                        const active =
+                            link.getAttribute("href") === `#${activeId}`;
 
-                            link.classList.toggle("active", active);
+                        link.classList.toggle("active", active);
 
-                        });
-                    }
-
+                        if (active) {
+                            link.setAttribute("aria-current", "location");
+                        } else {
+                            link.removeAttribute("aria-current");
+                        }
+                    });
                 });
 
             },
@@ -220,9 +274,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================
+    // =========================================
     // SMOOTH SCROLL
-    // =====================================
+    // =========================================
 
     document.querySelectorAll('a[href^="#"]').forEach(link => {
 
@@ -230,64 +284,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const id = link.getAttribute("href");
 
-            if (id === "#") return;
+            if (!id || id === "#") return;
 
-            const target = document.querySelector(id);
+            const target = document.getElementById(id.slice(1));
 
-            if (target) {
+            if (!target) return;
 
-                event.preventDefault();
+            event.preventDefault();
 
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-
-            }
+            target.scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+                block: "start"
+            });
         });
-
     });
 
 
-    // =====================================
+    // =========================================
     // PARTICLE BACKGROUND
-    // =====================================
+    // =========================================
 
     const canvas = document.getElementById("particles");
 
-    if (canvas) {
+    if (canvas && !prefersReducedMotion) {
 
         const ctx = canvas.getContext("2d");
 
         if (ctx) {
 
             let particles = [];
-            let animationFrame;
-
-            function resizeCanvas() {
-
-                const ratio = Math.min(
-                    window.devicePixelRatio || 1,
-                    2
-                );
-
-                canvas.width = window.innerWidth * ratio;
-                canvas.height = window.innerHeight * ratio;
-
-                canvas.style.width = window.innerWidth + "px";
-                canvas.style.height = window.innerHeight + "px";
-
-                ctx.setTransform(
-                    ratio,
-                    0,
-                    0,
-                    ratio,
-                    0,
-                    0
-                );
-
-                createParticles();
-            }
+            let animationFrame = null;
+            let isAnimating = false;
 
             function createParticles() {
 
@@ -301,18 +328,49 @@ document.addEventListener("DOMContentLoaded", () => {
                 for (let i = 0; i < count; i++) {
 
                     particles.push({
+
                         x: Math.random() * window.innerWidth,
                         y: Math.random() * window.innerHeight,
+
                         radius: Math.random() * 1.8 + 0.5,
+
                         speedX: (Math.random() - 0.5) * 0.5,
                         speedY: (Math.random() - 0.5) * 0.5,
-                        opacity: Math.random() * 0.5 + 0.15
-                    });
 
+                        opacity: Math.random() * 0.5 + 0.15
+
+                    });
                 }
             }
 
+            function resizeCanvas() {
+
+                const ratio = Math.min(
+                    window.devicePixelRatio || 1,
+                    2
+                );
+
+                canvas.width = window.innerWidth * ratio;
+                canvas.height = window.innerHeight * ratio;
+
+                canvas.style.width = `${window.innerWidth}px`;
+                canvas.style.height = `${window.innerHeight}px`;
+
+                ctx.setTransform(
+                    ratio,
+                    0,
+                    0,
+                    ratio,
+                    0,
+                    0
+                );
+
+                createParticles();
+            }
+
             function animateParticles() {
+
+                if (!isAnimating || document.hidden) return;
 
                 ctx.clearRect(
                     0,
@@ -354,7 +412,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         `rgba(160, 130, 255, ${particle.opacity})`;
 
                     ctx.fill();
-
                 });
 
                 animationFrame = requestAnimationFrame(
@@ -362,27 +419,57 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
-            resizeCanvas();
-            animateParticles();
+            function startParticles() {
 
-            window.addEventListener("resize", resizeCanvas);
+                if (isAnimating || document.hidden) return;
+
+                isAnimating = true;
+
+                animateParticles();
+            }
+
+            function stopParticles() {
+
+                isAnimating = false;
+
+                if (animationFrame !== null) {
+
+                    cancelAnimationFrame(animationFrame);
+
+                    animationFrame = null;
+                }
+            }
+
+            resizeCanvas();
+            startParticles();
+
+            let resizeTimeout;
+
+            window.addEventListener("resize", () => {
+
+                clearTimeout(resizeTimeout);
+
+                resizeTimeout = setTimeout(() => {
+                    resizeCanvas();
+                }, 150);
+
+            });
 
             document.addEventListener("visibilitychange", () => {
 
                 if (document.hidden) {
-                    cancelAnimationFrame(animationFrame);
+                    stopParticles();
                 } else {
-                    animateParticles();
+                    startParticles();
                 }
-
             });
         }
     }
 
 
-    // =====================================
+    // =========================================
     // FLOATING EMAIL BUTTON
-    // =====================================
+    // =========================================
 
     const chatFloat = document.getElementById("chatFloat");
 
@@ -390,16 +477,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         chatFloat.addEventListener("click", () => {
 
-            window.location.href =
-                "mailto:kamushuddinp@gmail.com";
+            window.location.href = `mailto:${EMAIL}`;
 
         });
     }
 
 
-    // =====================================
+    // =========================================
     // SCROLL PROGRESS BAR
-    // =====================================
+    // =========================================
 
     const scrollProgress =
         document.getElementById("scrollProgress");
@@ -420,9 +506,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================
+    // =========================================
     // BACK TO TOP
-    // =====================================
+    // =========================================
 
     const backToTop = document.getElementById("backToTop");
 
@@ -442,16 +528,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             window.scrollTo({
                 top: 0,
-                behavior: "smooth"
+                behavior: prefersReducedMotion ? "auto" : "smooth"
             });
 
         });
     }
 
 
-    // =====================================
+    // =========================================
     // CURSOR GLOW
-    // =====================================
+    // =========================================
 
     const cursorGlow = document.getElementById("cursorGlow");
 
@@ -469,9 +555,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================
+    // =========================================
     // SECTION HEADING ANIMATION
-    // =====================================
+    // =========================================
 
     const sectionHeadings =
         document.querySelectorAll(".section-heading");
@@ -489,7 +575,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         headingObserver.unobserve(entry.target);
                     }
-
                 });
 
             },
@@ -510,15 +595,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================
-    // COMBINED SCROLL EVENTS
-    // =====================================
+    // =========================================
+    // OPTIMISED SCROLL EVENTS
+    // =========================================
+
+    let scrollTicking = false;
 
     function handleScroll() {
 
-        updateScrollProgress();
-        updateBackToTop();
+        if (scrollTicking) return;
 
+        scrollTicking = true;
+
+        requestAnimationFrame(() => {
+
+            updateScrollProgress();
+            updateBackToTop();
+
+            scrollTicking = false;
+
+        });
     }
 
     window.addEventListener("scroll", handleScroll, {
@@ -526,5 +622,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     handleScroll();
+
+
+    // =========================================
+    // PORTFOLIO READY
+    // =========================================
+
+    console.log(
+        "Kamushuddin Pathan Portfolio Loaded Successfully!"
+    );
 
 });

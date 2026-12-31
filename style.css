@@ -1529,3 +1529,185 @@ body::after {
         transition: none;
     }
 }
+
+/* =========================================
+   PREMIUM RESPONSIVE & ACCESSIBILITY FIXES
+========================================= */
+
+/* Prevent unwanted horizontal scrolling */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/* Fix intro animation timing */
+
+.intro-sequence {
+    animation: none;
+}
+
+.intro-sequence.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Better keyboard focus visibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 5px;
+    border-radius: 5px;
+}
+
+/* Better button interaction */
+
+.neon-button,
+.outline-button,
+.chat-float,
+.back-to-top {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Better mobile navigation */
+
+@media (max-width: 760px) {
+
+    .site-header {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .nav {
+        max-height: calc(100vh - 72px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .nav a {
+        padding: 5px 0;
+    }
+
+    .menu-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-bottom: 100px;
+    }
+
+    .hero h1 {
+        overflow-wrap: anywhere;
+    }
+
+    .hero-portrait {
+        min-height: 370px;
+        overflow: hidden;
+    }
+
+    .portrait-ring {
+        width: min(300px, 72vw);
+        height: min(300px, 72vw);
+    }
+
+    .orbit-one {
+        width: min(350px, 88vw);
+        height: min(350px, 88vw);
+    }
+
+    .orbit-two {
+        width: min(400px, 96vw);
+        height: min(400px, 96vw);
+    }
+
+    .portrait-caption {
+        bottom: 0;
+    }
+
+    .section-heading {
+        margin-bottom: 45px;
+    }
+
+    .contact-card {
+        width: 100%;
+    }
+}
+
+/* Extra-small screens */
+
+@media (max-width: 380px) {
+
+    .brand {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .hero-card {
+        padding: 25px 16px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .typed-line {
+        font-size: 14px;
+    }
+
+    .neon-button,
+    .outline-button {
+        padding: 13px 16px;
+        font-size: 10px;
+    }
+
+    .portrait-ring {
+        width: 245px;
+        height: 245px;
+    }
+
+    .orbit-one {
+        width: 290px;
+        height: 290px;
+    }
+
+    .orbit-two {
+        width: 320px;
+        height: 320px;
+    }
+
+    .about-copy h3,
+    .contact-card h3 {
+        font-size: 28px;
+    }
+}
+
+/* Reduced motion support */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .intro-sequence,
+    .ambient,
+    .orbit,
+    .cursor,
+    .scroll-cue span {
+        animation: none !important;
+    }
+
+    .intro-sequence {
+        display: none;
+    }
+
+    .section-heading,
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
