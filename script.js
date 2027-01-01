@@ -632,4 +632,131 @@ document.addEventListener("DOMContentLoaded", () => {
         "Kamushuddin Pathan Portfolio Loaded Successfully!"
     );
 
+
+
+    // PORTFOLIO PRESENTATION MODE
+    const presentationSections = Array.from(
+        document.querySelectorAll("main section[id]")
+    );
+
+    if (presentationSections.length) {
+        let currentSlide = 0;
+
+        const controls = document.createElement("div");
+        controls.className = "slide-controls";
+        controls.setAttribute("aria-label", "Presentation navigation");
+
+        controls.innerHTML = `
+            <button type="button" id="slidePrevious">← Previous</button>
+            <span class="slide-counter" id="slideCounter" aria-live="polite"></span>
+            <button type="button" id="slideNext">Next →</button>
+            <button type="button" class="slide-exit" id="slideExit">Exit Slides</button>
+        `;
+
+        document.querySelector("main").insertAdjacentElement("afterend", controls);
+
+        const previousButton = document.getElementById("slidePrevious");
+        const nextButton = document.getElementById("slideNext");
+        const exitButton = document.getElementById("slideExit");
+        const counter = document.getElementById("slideCounter");
+
+        function showSlide(index) {
+            currentSlide = Math.max(0, Math.min(index, presentationSections.length - 1));
+
+            presentationSections.forEach((section, i) => {
+                const active = i === currentSlide;
+                section.classList.toggle("slide-active", active);
+                section.setAttribute("aria-hidden", String(!active));
+
+                if (active) {
+                    section.scrollTop = 0;
+                    section.querySelectorAll(".reveal, .section-heading").forEach(
+                        element => element.classList.add("visible")
+                    );
+                }
+            });
+
+            const activeId = presentationSections[currentSlide].id;
+
+            document.querySelectorAll(".nav a").forEach(link => {
+                const active = link.getAttribute("href") === `#${activeId}`;
+                link.classList.toggle("active", active);
+
+                if (active) link.setAttribute("aria-current", "location");
+                else link.removeAttribute("aria-current");
+            });
+
+            counter.textContent =
+                `${String(currentSlide + 1).padStart(2, "0")} / ` +
+                `${String(presentationSections.length).padStart(2, "0")}`;
+
+            previousButton.disabled = currentSlide === 0;
+            nextButton.disabled = currentSlide === presentationSections.length - 1;
+        }
+
+        function exitPresentation() {
+            document.body.classList.remove("presentation-mode");
+            document.body.style.overflow = "";
+            controls.style.display = "none";
+
+            presentationSections.forEach(section => {
+                section.classList.remove("slide-active");
+                section.removeAttribute("aria-hidden");
+            });
+
+            presentationSections[currentSlide].scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+                block: "start"
+            });
+        }
+
+        previousButton.addEventListener("click", () => showSlide(currentSlide - 1));
+        nextButton.addEventListener("click", () => showSlide(currentSlide + 1));
+        exitButton.addEventListener("click", exitPresentation);
+
+        document.addEventListener("click", event => {
+            const link = event.target.closest('a[href^="#"]');
+            if (!link || !document.body.classList.contains("presentation-mode")) return;
+
+            const targetId = link.getAttribute("href").slice(1);
+            const targetIndex = presentationSections.findIndex(
+                section => section.id === targetId
+            );
+
+            if (targetIndex !== -1) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                showSlide(targetIndex);
+                closeMenu();
+            }
+        }, true);
+
+        document.addEventListener("keydown", event => {
+            if (!document.body.classList.contains("presentation-mode")) return;
+
+            if (event.target.matches("input, textarea, select, [contenteditable='true']")) {
+                return;
+            }
+
+            if (event.key === "ArrowRight" || event.key === "PageDown") {
+                event.preventDefault();
+                showSlide(currentSlide + 1);
+            } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+                event.preventDefault();
+                showSlide(currentSlide - 1);
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                showSlide(0);
+            } else if (event.key === "End") {
+                event.preventDefault();
+                showSlide(presentationSections.length - 1);
+            } else if (event.key === "Escape") {
+                exitPresentation();
+            }
+        });
+
+        document.body.classList.add("presentation-mode");
+        showSlide(0);
+    }
+
 });
